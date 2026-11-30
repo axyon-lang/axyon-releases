@@ -21,24 +21,36 @@ in its [issue tracker](../../issues).
 | Platform | Archive suffix | Requirements |
 | --- | --- | --- |
 | Linux x86_64 | `x86_64-linux-gnu` | glibc 2.28 or newer, a C toolchain for linking (`cc`) |
-| Linux aarch64 | `aarch64-linux-gnu` | glibc 2.28 or newer, a C toolchain for linking (`cc`) |
 | macOS on Apple silicon | `aarch64-apple-darwin` | Xcode Command Line Tools |
+
+Linux aarch64 archives are planned but not part of `0.1.0-alpha.1`.
 
 Each archive is self-contained: the compiler, the language server, the
 prebuilt standard library and the LLVM/MLIR tools the compiler drives.
 
 ## Install
 
-> **No release has been published yet.** The first release is in preparation; until then the install command below has nothing to download.
+The current release is **`0.1.0-alpha.1`**, an early alpha published as a GitHub
+pre-release. See the [release page](../../releases/tag/v0.1.0-alpha.1).
 
 The installer detects your platform, downloads the matching archive,
 verifies the release signature and the checksum, and installs into
 `~/.axyon`. The terms of use are in [LICENSE-BINARY](LICENSE-BINARY).
 
 ```sh
-curl -fsSL https://github.com/axyon-lang/axyon-releases/releases/latest/download/install.sh -o install.sh
-sh install.sh
+curl -fsSL https://github.com/axyon-lang/axyon-releases/releases/download/v0.1.0-alpha.1/install.sh | sh -s -- --version 0.1.0-alpha.1
 ```
+
+Or download the installer first and run it:
+
+```sh
+curl -fsSL https://github.com/axyon-lang/axyon-releases/releases/download/v0.1.0-alpha.1/install.sh -o install.sh
+sh install.sh --version 0.1.0-alpha.1
+```
+
+While only pre-releases are published, pass `--version`: GitHub's
+`releases/latest` URL skips pre-releases, so the installer's default
+(`latest`) has nothing to download yet.
 
 Signature verification needs [minisign](https://jedisct1.github.io/minisign/)
 (`brew install minisign`, `sudo apt install minisign`). Without it the
@@ -48,7 +60,7 @@ the checksum and HTTPS alone. We do not recommend it.
 Options:
 
 ```sh
-sh install.sh --version 0.1.0          # a specific release (default: latest)
+sh install.sh --version 0.1.0-alpha.1  # a specific release (default: latest)
 sh install.sh --prefix "$HOME/.local"  # another install prefix
 sh install.sh --keep-old               # keep the previous release next to the new one
 sh install.sh --uninstall              # remove what the installer installed
@@ -78,13 +90,17 @@ sha256sum --check --ignore-missing SHA256SUMS      # macOS: shasum -a 256 -c --i
 mkdir -p ~/.axyon && tar -xzf axyon-<version>-<triple>.tar.gz -C ~/.axyon --strip-components=1
 ```
 
+On macOS the binaries are ad-hoc code-signed and the release is minisign-signed, but not Apple-notarised. The installer clears the
+`com.apple.quarantine` attribute only after the signature and checksum verify.
+After a manual install, clear it yourself once you have verified the archive:
+`xattr -dr com.apple.quarantine ~/.axyon`.
+
 An archive unpacks to a complete prefix (`bin/`, `lib/axyon/`,
 `share/axyon/`). The compiler finds its standard library and tools relative to
 its own location, so the prefix can be anywhere.
 
 ## Documentation and examples
 
-- `docs/`: the user guide (also published as this repository's GitHub Pages site).
 - `examples/`: example projects. Run one with `cd examples/<name> && axyon run`.
 
 ## Licence
