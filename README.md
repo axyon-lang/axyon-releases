@@ -23,29 +23,39 @@ in its [issue tracker](../../issues).
 | Linux x86_64 | `x86_64-linux-gnu` | glibc 2.28 or newer, a C toolchain for linking (`cc`) |
 | macOS on Apple silicon | `aarch64-apple-darwin` | Xcode Command Line Tools |
 
-Linux aarch64 archives are planned but not part of `0.1.0-alpha.1`.
+Linux aarch64 archives are planned but not yet published.
 
 Each archive is self-contained: the compiler, the language server, the
 prebuilt standard library and the LLVM/MLIR tools the compiler drives.
 
 ## Install
 
-The current release is **`0.1.0-alpha.1`**, an early alpha published as a GitHub
-pre-release. See the [release page](../../releases/tag/v0.1.0-alpha.1).
+The current release is **`0.1.0-alpha.2`**, an early alpha published as a GitHub
+pre-release. See the [release page](../../releases/tag/v0.1.0-alpha.2) for what
+changed and the [list of releases](../../releases) for earlier ones.
 
 The installer detects your platform, downloads the matching archive,
 verifies the release signature and the checksum, and installs into
 `~/.axyon`. The terms of use are in [LICENSE-BINARY](LICENSE-BINARY).
 
 ```sh
-curl -fsSL https://github.com/axyon-lang/axyon-releases/releases/download/v0.1.0-alpha.1/install.sh | sh -s -- --version 0.1.0-alpha.1
+curl -fsSL https://github.com/axyon-lang/axyon-releases/releases/download/v0.1.0-alpha.2/install.sh | sh -s -- --version 0.1.0-alpha.2
 ```
 
 Or download the installer first and run it:
 
 ```sh
-curl -fsSL https://github.com/axyon-lang/axyon-releases/releases/download/v0.1.0-alpha.1/install.sh -o install.sh
-sh install.sh --version 0.1.0-alpha.1
+curl -fsSL https://github.com/axyon-lang/axyon-releases/releases/download/v0.1.0-alpha.2/install.sh -o install.sh
+sh install.sh --version 0.1.0-alpha.2
+```
+
+On Ubuntu, install the prerequisites first. Each release's installer is tested
+on fresh Ubuntu 22.04, 24.04 and 26.04 images.
+
+```sh
+sudo apt-get update
+sudo apt-get install -y --no-install-recommends curl ca-certificates gcc libc6-dev
+sudo apt-get install -y minisign   # where your Ubuntu release packages it
 ```
 
 While only pre-releases are published, pass `--version`: GitHub's
@@ -60,7 +70,7 @@ the checksum and HTTPS alone. We do not recommend it.
 Options:
 
 ```sh
-sh install.sh --version 0.1.0-alpha.1  # a specific release (default: latest)
+sh install.sh --version 0.1.0-alpha.2  # a specific release (default: latest)
 sh install.sh --prefix "$HOME/.local"  # another install prefix
 sh install.sh --keep-old               # keep the previous release next to the new one
 sh install.sh --uninstall              # remove what the installer installed
@@ -90,8 +100,10 @@ sha256sum --check --ignore-missing SHA256SUMS      # macOS: shasum -a 256 -c --i
 mkdir -p ~/.axyon && tar -xzf axyon-<version>-<triple>.tar.gz -C ~/.axyon --strip-components=1
 ```
 
-On macOS the binaries are ad-hoc code-signed and the release is minisign-signed, but not Apple-notarised. The installer clears the
-`com.apple.quarantine` attribute only after the signature and checksum verify.
+On macOS the binaries are ad-hoc code-signed and the release is
+minisign-signed, but not Apple-notarised; each release's notes say how its
+macOS archive is signed. The installer clears the `com.apple.quarantine`
+attribute only after the signature and checksum verify.
 After a manual install, clear it yourself once you have verified the archive:
 `xattr -dr com.apple.quarantine ~/.axyon`.
 
